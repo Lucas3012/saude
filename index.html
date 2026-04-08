@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SGH - Sistema de Gestão Hospitalar</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <div style="padding: 20px; text-align: center; color: white; border-bottom: 1px solid #333;">
+            <i class="fa-solid fa-hospital-user fa-2x"></i>
+            <p>Menu SGH</p>
+        </div>
+        <a href="#" onclick="showPage('home')"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="#" onclick="showPage('cad-paciente')"><i class="fa-solid fa-user-injured"></i> Cadastrar Paciente</a>
+        <a href="#" onclick="showPage('cad-medico')"><i class="fa-solid fa-user-md"></i> Cadastrar Médico</a>
+        <a href="#" onclick="showPage('agendar')"><i class="fa-solid fa-calendar-plus"></i> Marcação de Consulta</a>
+        <a href="#" onclick="showPage('lista-agendados')"><i class="fa-solid fa-list-check"></i> Pacientes Agendados</a>
+    </nav>
+
+    <div class="main-content">
+        
+        <div id="page-home" class="page active">
+            <h2 style="margin-top:0">Dashboard Hospitalar 👋</h2>
+            
+            <div class="dash-grid">
+                <div class="stat-item"><h3 id="count-hoje">0</h3><span>Hoje</span></div>
+                <div class="stat-item"><h3 id="count-semana">0</h3><span>Semana</span></div>
+                <div class="stat-item"><h3 id="count-mes">0</h3><span>Mês</span></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title"><i class="fa-solid fa-chart-bar"></i> Fluxo de Atendimentos</div>
+                <canvas id="graficoAtendimentos"></canvas>
+            </div>
+
+            <div id="dashboard-medicos-status">
+                </div>
+        </div>
+
+        <div id="page-cad-paciente" class="page">
+            <div class="section-title"><i class="fa-solid fa-user-plus"></i> Dados do Paciente</div>
+            <div class="card">
+                <form id="formP">
+                    <input type="text" id="p-nome" placeholder="Nome Completo" required>
+                    <input type="text" id="p-cpf" placeholder="CPF">
+                    <input type="text" id="p-sus" placeholder="Nº Cartão SUS">
+                    <input type="tel" id="p-tel" placeholder="Telefone / WhatsApp">
+                    <input type="text" id="p-end" placeholder="Endereço Completo">
+                    <button type="submit" class="btn-save">SALVAR PACIENTE</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="page-cad-medico" class="page">
+            <div class="section-title"><i class="fa-solid fa-id-badge"></i> Dados do Profissional</div>
+            <div class="card">
+                <form id="formM">
+                    <input type="text" id="m-nome" placeholder="Nome Completo" required>
+                    <input type="text" id="m-crm" placeholder="CRM / Registro" required>
+                    <input type="text" id="m-cargo" placeholder="Cargo ou Especialidade" required>
+                    <input type="text" id="m-conselho" placeholder="Conselho (Regional/Nacional)">
+                    <input type="text" id="m-nacionalidade" placeholder="Nacionalidade">
+                    <input type="text" id="m-cpf" placeholder="CPF do Médico">
+                    <input type="text" id="m-end" placeholder="Endereço Profissional">
+                    <button type="submit" class="btn-save">REGISTRAR MÉDICO</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="page-agendar" class="page">
+            <div class="section-title"><i class="fa-solid fa-calendar-day"></i> Médicos e Vagas Disponíveis</div>
+            <div id="lista-vagas"></div>
+        </div>
+
+        <div id="page-lista-agendados" class="page">
+            <div class="section-title"><i class="fa-solid fa-clipboard-user"></i> Lista de Espera por Médico</div>
+            <div id="agenda-dia"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
